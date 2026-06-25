@@ -1,0 +1,11 @@
+# Переменные для первого компонента (Web-сервер)
+webApp:
+  replicaCount: 1
+  image: nginx
+  tag: "stable-alpine" # тут буду менять версию приложения
+
+# Переменные для второго компонента 
+toolsApp:
+  replicaCount: 1
+  image: wbitt/network-multitool
+  tag: "latest"

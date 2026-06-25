@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-web-app-deploy
+  labels:
+    component: web
+spec:
+  replicas: {{ .Values.webApp.replicaCount }}
+  selector:
+    matchLabels:
+      component: web
+  template:
+    metadata:
+      labels:
+        component: web
+    spec:
+      containers:
+        - name: nginx
+          image: "{{ .Values.webApp.image }}:{{ .Values.webApp.tag }}"
+          ports:
+            - containerPort: 80

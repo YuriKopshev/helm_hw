@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-tools-app-deploy
+  labels:
+    component: tools
+spec:
+  replicas: {{ .Values.toolsApp.replicaCount }}
+  selector:
+    matchLabels:
+      component: tools
+  template:
+    metadata:
+      labels:
+        component: tools
+    spec:
+      containers:
+        - name: multitool
+          image: "{{ .Values.toolsApp.image }}:{{ .Values.toolsApp.tag }}"
+          env:
+            - name: HTTP_PORT
+              value: "8080"
+            - name: HTTPS_PORT
+              value: "11443"
